@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 1 Tyres & Wheels - End of Unit Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1rem;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .student-info {
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .student-info input {
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .content {
+            padding: 1.5rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding: 1.25rem;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        .marks {
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .mcq-option {
+            display: block;
+            padding: 0.875rem;
+            margin: 0.5rem 0;
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mcq-option:hover {
+            background: #e0e7ff;
+            border-color: #3b82f6;
+        }
+
+        .mcq-option input[type="radio"] {
+            margin-right: 0.75rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 0.875rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .canvas-container {
+            margin-top: 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            touch-action: none;
+        }
+
+        .drawing-tools {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .drawing-tools button {
+            padding: 0.625rem 1rem;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .drawing-tools button:hover {
+            background: #2563eb;
+        }
+
+        .color-picker {
+            padding: 0.375rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .image-upload {
+            margin-top: 1rem;
+        }
+
+        .image-upload input[type="file"] {
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .image-preview {
+            margin-top: 1rem;
+            max-width: 100%;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Level 1 Tyres & Wheels Assessment</h1>
+            <p>Unit 709 - End of Unit Evaluation</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Total Marks: 100 | Pass Mark: 60</p>
+        </div>
+
+        <div class="student-info">
+            <label for="student-name"><strong>Student Name:</strong></label>
+            <input type="text" id="student-name" placeholder="Enter your full name">
+            
+            <label for="student-date" style="display: block; margin-top: 1rem;"><strong>Date:</strong></label>
+            <input type="date" id="student-date">
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <strong>Assessment Instructions:</strong>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Read each question carefully</li>
+                    <li>Answer ALL questions</li>
+                    <li>For drawings, use the tools provided or upload photos</li>
+                    <li>Write explanations in full sentences</li>
+                    <li>Check your work before submitting</li>
+                </ul>
+            </div>
+
+            <!-- Section A: Multiple Choice Questions -->
+            <div class="section">
+                <div class="section-title">Section A: Multiple Choice Questions (30 marks)</div>
+                <p style="margin-bottom: 1.5rem; color: #64748b;">Choose the BEST answer for each question. Each question is worth 3 marks.</p>
+
+                <div class="question">
+                    <span class="question-number">Q1</span>
+                    <div class="question-text">
+                        What is the legal minimum tread depth for car tyres in the UK?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q1" value="a">
+                        1.0mm across the central three-quarters of the tread
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q1" value="b">
+                        1.6mm across the central three-quarters of the tread
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q1" value="c">
+                        2.0mm across the entire tread width
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q1" value="d">
+                        3.0mm across the central three-quarters of the tread
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q2</span>
+                    <div class="question-text">
+                        Which tool is used to accurately check tyre tread depth?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q2" value="a">
+                        Torque wrench
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q2" value="b">
+                        Tread depth gauge
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q2" value="c">
+                        Feeler gauge
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q2" value="d">
+                        Vernier calliper
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q3</span>
+                    <div class="question-text">
+                        What does the 'R' in a tyre size marking such as 205/55R16 mean?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q3" value="a">
+                        Reinforced construction
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q3" value="b">
+                        Radial construction
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q3" value="c">
+                        Run-flat tyre
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q3" value="d">
+                        Racing specification
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q4</span>
+                    <div class="question-text">
+                        Why is wheel balancing important?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q4" value="a">
+                        To improve fuel economy only
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q4" value="b">
+                        To prevent vibration, uneven tyre wear, and reduce stress on suspension components
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q4" value="c">
+                        To make the wheels look better
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q4" value="d">
+                        It's only necessary for racing cars
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q5</span>
+                    <div class="question-text">
+                        What is the purpose of the valve in a tyre?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q5" value="a">
+                        To balance the wheel
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q5" value="b">
+                        To allow air to be added or removed while preventing air escape
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q5" value="c">
+                        To measure tread depth
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q5" value="d">
+                        To secure the wheel to the hub
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q6</span>
+                    <div class="question-text">
+                        Which of these is a sign of uneven tyre wear?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q6" value="a">
+                        The tyre is black in colour
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q6" value="b">
+                        Wear on the outer edges while the centre remains good
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q6" value="c">
+                        The tyre has a valve fitted
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q6" value="d">
+                        The tyre has manufacturer markings
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q7</span>
+                    <div class="question-text">
+                        What should you use to check tyre pressures?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q7" value="a">
+                        Visual inspection only
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q7" value="b">
+                        A calibrated pressure gauge
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q7" value="c">
+                        By pressing on the tyre with your hand
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q7" value="d">
+                        A tread depth gauge
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q8</span>
+                    <div class="question-text">
+                        When should wheel nuts be tightened to the correct torque?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q8" value="a">
+                        Only when fitting new tyres
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q8" value="b">
+                        Never, just tighten as hard as possible
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q8" value="c">
+                        Every time a wheel is removed and refitted, using a torque wrench
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q8" value="d">
+                        Only on racing cars
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q9</span>
+                    <div class="question-text">
+                        What does 'unsprung weight' refer to?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q9" value="a">
+                        The weight of passengers
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q9" value="b">
+                        Components not supported by the suspension (wheels, tyres, brakes)
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q9" value="c">
+                        The weight of the engine
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q9" value="d">
+                        The weight of the fuel tank
+                    </label>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q10</span>
+                    <div class="question-text">
+                        Which British Standard relates to tyre repairs?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <label class="mcq-option">
+                        <input type="radio" name="q10" value="a">
+                        BS AU 159
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q10" value="b">
+                        BS AU 250
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q10" value="c">
+                        BS AU 500
+                    </label>
+                    <label class="mcq-option">
+                        <input type="radio" name="q10" value="d">
+                        BS AU 999
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section B: Labelling and Drawing Tasks -->
+            <div class="section">
+                <div class="section-title">Section B: Drawing & Labelling Tasks (25 marks)</div>
+
+                <div class="question">
+                    <span class="question-number">Q11</span>
+                    <div class="question-text">
+                        Draw and label a tyre sidewall showing the following information:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Tyre size (e.g., 205/55R16)</li>
+                            <li>Load index</li>
+                            <li>Speed rating</li>
+                            <li>Manufacturer</li>
+                            <li>DOT code</li>
+                        </ul>
+                        <span class="marks">(10 marks)</span>
+                    </div>
+                    <div class="drawing-tools">
+                        <button onclick="changeColor('black', 'canvas1')">Black Pen</button>
+                        <button onclick="changeColor('red', 'canvas1')">Red Pen</button>
+                        <button onclick="changeColor('blue', 'canvas1')">Blue Pen</button>
+                        <button onclick="clearCanvas('canvas1')">Clear</button>
+                        <button onclick="saveCanvas('canvas1', 'q11-drawing')">Save Drawing</button>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas1" width="800" height="600"></canvas>
+                    </div>
+                    <div class="image-upload">
+                        <strong>Or upload a photo of your drawing:</strong>
+                        <input type="file" accept="image/*" capture="camera" onchange="previewImage(event, 'preview1')">
+                        <img id="preview1" class="image-preview" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q12</span>
+                    <div class="question-text">
+                        Draw a cross-section of a tyre showing its main construction features. Label the following:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Tread</li>
+                            <li>Sidewall</li>
+                            <li>Bead</li>
+                            <li>Carcass plies</li>
+                            <li>Inner liner</li>
+                        </ul>
+                        <span class="marks">(10 marks)</span>
+                    </div>
+                    <div class="drawing-tools">
+                        <button onclick="changeColor('black', 'canvas2')">Black Pen</button>
+                        <button onclick="changeColor('red', 'canvas2')">Red Pen</button>
+                        <button onclick="changeColor('blue', 'canvas2')">Blue Pen</button>
+                        <button onclick="clearCanvas('canvas2')">Clear</button>
+                        <button onclick="saveCanvas('canvas2', 'q12-drawing')">Save Drawing</button>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas2" width="800" height="600"></canvas>
+                    </div>
+                    <div class="image-upload">
+                        <strong>Or upload a photo of your drawing:</strong>
+                        <input type="file" accept="image/*" capture="camera" onchange="previewImage(event, 'preview2')">
+                        <img id="preview2" class="image-preview" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q13</span>
+                    <div class="question-text">
+                        Sketch how you would use a tread depth gauge to measure tyre tread. Show the correct positioning.
+                        <span class="marks">(5 marks)</span>
+                    </div>
+                    <div class="drawing-tools">
+                        <button onclick="changeColor('black', 'canvas3')">Black Pen</button>
+                        <button onclick="changeColor('red', 'canvas3')">Red Pen</button>
+                        <button onclick="changeColor('blue', 'canvas3')">Blue Pen</button>
+                        <button onclick="clearCanvas('canvas3')">Clear</button>
+                        <button onclick="saveCanvas('canvas3', 'q13-drawing')">Save Drawing</button>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas3" width="800" height="400"></canvas>
+                    </div>
+                    <div class="image-upload">
+                        <strong>Or upload a photo of your drawing:</strong>
+                        <input type="file" accept="image/*" capture="camera" onchange="previewImage(event, 'preview3')">
+                        <img id="preview3" class="image-preview" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section C: Written Explanations -->
+            <div class="section">
+                <div class="section-title">Section C: Written Explanations (30 marks)</div>
+
+                <div class="question">
+                    <span class="question-number">Q14</span>
+                    <div class="question-text">
+                        Explain the difference between static and dynamic wheel balancing.
+                        <span class="marks">(6 marks)</span>
+                    </div>
+                    <textarea id="q14" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q15</span>
+                    <div class="question-text">
+                        Describe the correct procedure for safely jacking up a vehicle to change a wheel. Include safety considerations.
+                        <span class="marks">(8 marks)</span>
+                    </div>
+                    <textarea id="q15" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q16</span>
+                    <div class="question-text">
+                        What are the main causes of uneven tyre wear? Give at least four causes and explain each one.
+                        <span class="marks">(8 marks)</span>
+                    </div>
+                    <textarea id="q16" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q17</span>
+                    <div class="question-text">
+                        Explain why it's important to dispose of old tyres correctly and describe the environmental impact of incorrect disposal.
+                        <span class="marks">(8 marks)</span>
+                    </div>
+                    <textarea id="q17" placeholder="Write your answer here..."></textarea>
+                </div>
+            </div>
+
+            <!-- Section D: Practical Scenario -->
+            <div class="section">
+                <div class="section-title">Section D: Practical Scenario (15 marks)</div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Scenario:</strong> A customer brings their car to the workshop complaining of vibration through the steering wheel at motorway speeds. You inspect the vehicle and notice the front tyres are both showing 3.5mm tread depth in the centre but only 1.2mm on the outer edges. The rear tyres are fine.
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q18</span>
+                    <div class="question-text">
+                        What is the likely cause of the vibration?
+                        <span class="marks">(3 marks)</span>
+                    </div>
+                    <textarea id="q18" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q19</span>
+                    <div class="question-text">
+                        Are the front tyres legal? Explain your answer.
+                        <span class="marks">(4 marks)</span>
+                    </div>
+                    <textarea id="q19" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <div class="question">
+                    <span class="question-number">Q20</span>
+                    <div class="question-text">
+                        What would you recommend to the customer? Explain your recommendations fully, including any potential underlying issues that should be checked.
+                        <span class="marks">(8 marks)</span>
+                    </div>
+                    <textarea id="q20" placeholder="Write your answer here..."></textarea>
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="submitAssessment()">Submit Assessment</button>
+        </div>
+    </div>
+
+    <script>
+        // Canvas drawing functionality
+        const canvases = ['canvas1', 'canvas2', 'canvas3'];
+        const contexts = {};
+        const drawing = {};
+        const currentColor = {};
+
+        canvases.forEach(canvasId => {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            contexts[canvasId] = ctx;
+            currentColor[canvasId] = 'black';
+            drawing[canvasId] = false;
+
+            // Set up canvas background
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = 'black';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+
+            // Mouse events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            // Touch events
+            canvas.addEventListener('touchstart', handleTouchStart);
+            canvas.addEventListener('touchmove', handleTouchMove);
+            canvas.addEventListener('touchend', stopDrawing);
+
+            function startDrawing(e) {
+                drawing[canvasId] = true;
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+
+            function draw(e) {
+                if (!drawing[canvasId]) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            }
+
+            function stopDrawing() {
+                drawing[canvasId] = false;
+            }
+
+            function handleTouchStart(e) {
+                e.preventDefault();
+                drawing[canvasId] = true;
+                const rect = canvas.getBoundingClientRect();
+                const touch = e.touches[0];
+                const x = touch.clientX - rect.left;
+                const y = touch.clientY - rect.top;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+
+            function handleTouchMove(e) {
+                if (!drawing[canvasId]) return;
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                const touch = e.touches[0];
+                const x = touch.clientX - rect.left;
+                const y = touch.clientY - rect.top;
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            }
+        });
+
+        function changeColor(color, canvasId) {
+            currentColor[canvasId] = color;
+            contexts[canvasId].strokeStyle = color;
+        }
+
+        function clearCanvas(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = contexts[canvasId];
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = currentColor[canvasId];
+        }
+
+        function saveCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename + '.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        function previewImage(event, previewId) {
+            const file = event.target.files[0];
+            const preview = document.getElementById(previewId);
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function submitAssessment() {
+            const studentName = document.getElementById('student-name').value;
+            const studentDate = document.getElementById('student-date').value;
+
+            if (!studentName || !studentDate) {
+                alert('Please enter your name and date before submitting!');
+                return;
+            }
+
+            // Collect all answers
+            const answers = {
+                studentInfo: { name: studentName, date: studentDate },
+                mcq: {},
+                written: {},
+                drawings: {}
+            };
+
+            // MCQ answers
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                answers.mcq[`q${i}`] = selected ? selected.value : 'Not answered';
+            }
+
+            // Written answers
+            for (let i = 14; i <= 20; i++) {
+                const textarea = document.getElementById(`q${i}`);
+                answers.written[`q${i}`] = textarea ? textarea.value : '';
+            }
+
+            // Save to localStorage
+            localStorage.setItem('tyreAssessment_' + Date.now(), JSON.stringify(answers));
+
+            alert('Assessment submitted successfully!\n\nYour answers have been saved locally. Your tutor will review your work including drawings.');
+            
+            // Optional: Print the assessment
+            if (confirm('Would you like to print your assessment?')) {
+                window.print();
+            }
+        }
+
+        // Set today's date by default
+        document.getElementById('student-date').valueAsDate = new Date();
+    </script>
+</body>
+</html>
